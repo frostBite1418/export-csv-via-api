@@ -18,6 +18,10 @@ def main():
         "Accept": "application/json"
     }
 
+    if not token: 
+        print("Github token was not found.")
+        return
+
     try:
         r = requests.get(url, headers=headers, timeout=10)
         r.raise_for_status()
@@ -34,8 +38,12 @@ def main():
             print("The repository was not found.")
         elif status == 403:
             print("Access is restricted or the API rate limit may have been reached.")
+            print(r.headers.get("X-RateLimit-Remaining"))
+            print(r.headers.get("X-RateLimit-Reset"))
         elif status == 401:
-            print("Access is denied because the request lacked credentials. Send valid credentials")
+            print("Authentication failed. Check your credentials.")
+            print(r.headers.get("X-RateLimit-Remaining"))
+            print(r.headers.get("X-RateLimit-Reset"))
         elif 500 <= status <= 599:
             print("There is a server-side failure.")
         else:
@@ -46,7 +54,7 @@ def main():
         data = r.json()
     except JSONDecodeError:
         if r.status_code == 204:
-            print("The response returned missing content ")
+            print("The request succeeded but returned no content.")
         else:
             print("The response is contained invalid json")
         return
