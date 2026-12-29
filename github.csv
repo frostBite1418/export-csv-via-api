@@ -46,7 +46,7 @@ labels_url,https://api.github.com/repos/octocat/Hello-World/labels{/name}
 releases_url,https://api.github.com/repos/octocat/Hello-World/releases{/id}
 deployments_url,https://api.github.com/repos/octocat/Hello-World/deployments
 created_at,2011-01-26T19:01:12Z
-updated_at,2026-12-29T18:43:31Z
+updated_at,2026-12-29T19:30:18Z
 pushed_at,2024-08-20T23:54:42Z
 git_url,git://github.com/octocat/Hello-World.git
 ssh_url,git@github.com:octocat/Hello-World.git
@@ -54,8 +54,8 @@ clone_url,https://github.com/octocat/Hello-World.git
 svn_url,https://github.com/octocat/Hello-World
 homepage,
 size,1
-stargazers_count,4392
-watchers_count,4392
+stargazers_count,4393
+watchers_count,4393
 language,
 has_issues,True
 has_projects,True
@@ -63,7 +63,7 @@ has_downloads,False
 has_wiki,True
 has_pages,False
 has_discussions,False
-forks_count,8271
+forks_count,8275
 mirror_url,
 archived,False
 disabled,False
@@ -76,10 +76,10 @@ has_pull_requests,True
 pull_request_creation_policy,all
 topics,[]
 visibility,public
-forks,8271
+forks,8275
 open_issues,7773
-watchers,4392
+watchers,4393
 default_branch,master
-temp_clone_token,
-network_count,8271
+permissions,"{'admin': False, 'maintain': False, 'push': False, 'triage': False, 'pull': True}"
+network_count,8275
 subscribers_count,1768

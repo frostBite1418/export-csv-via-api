@@ -1,3 +1,4 @@
+import os
 import requests
 import csv
 from requests.exceptions import (
@@ -6,12 +7,19 @@ from requests.exceptions import (
     HTTPError,
     JSONDecodeError
 )
+from dotenv import load_dotenv
 
 def main():
+    load_dotenv()
+    token = os.getenv("GITHUB_TOKEN")
     url = 'https://api.github.com/repos/octocat/Hello-World'
+    headers = {
+        "Authorization": f"Bearer {token}",
+        "Accept": "application/json"
+    }
 
     try:
-        r = requests.get(url, timeout=10)
+        r = requests.get(url, headers=headers, timeout=10)
         r.raise_for_status()
     except Timeout:
         print("The request took too long...")
