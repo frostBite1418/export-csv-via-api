@@ -34,6 +34,8 @@ def main():
             print("The repository was not found.")
         elif status == 403:
             print("Access is restricted or the API rate limit may have been reached.")
+        elif status == 401:
+            print("Access is denied because the request lacked credentials. Send valid credentials")
         elif 500 <= status <= 599:
             print("There is a server-side failure.")
         else:
