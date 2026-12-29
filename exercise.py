@@ -3,7 +3,8 @@ import csv
 from requests.exceptions import (
     Timeout,
     ConnectionError,
-    HTTPError
+    HTTPError,
+    JSONDecodeError
 )
 
 def main():
@@ -31,7 +32,14 @@ def main():
             print(f"Unexpcted HTTP error: {status}")
         return
 
-    data = r.json()
+    try: 
+        data = r.json()
+    except JSONDecodeError:
+        if r.status_code == 204:
+            print("The response returned missing content ")
+        else:
+            print("The response is contained invalid json")
+        return
 
     print(f"name: {data['name']}")
     print(f"language: {data['language']}")
